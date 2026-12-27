@@ -84,6 +84,7 @@ function mockSheet(name) {
     data: data,
     getDataRange: function () { return { getValues: function () { return data.map(function (r) { return r.slice(); }); } }; },
     getLastColumn: function () { return data[0].length; },
+    getLastRow: function () { return data.length; },
     getMaxRows: function () { return 1000; },
     setFrozenRows: function () {},
     appendRow: function (r) { data.push(r.map(function (v) { return typeof v === 'string' && v[0] === "'" ? v.slice(1) : v; })); s.raw = r; },
@@ -391,6 +392,10 @@ function append_(name, record) {
     var v = record[String(h).trim()];
     return v === undefined ? '' : cell_(v);
   }));
+  // appendRow applies Google's default date style, so set ours again.
+  heads.forEach(function (h, i) {
+    if (record[String(h).trim()] instanceof Date) sh.getRange(sh.getLastRow(), i + 1).setNumberFormat('d mmmm yyyy, h:mm am/pm');
+  });
 }
 
 /** The leading apostrophe makes Sheets keep text as text, so typed input can never run as a formula. */

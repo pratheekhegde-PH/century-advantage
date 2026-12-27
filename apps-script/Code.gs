@@ -273,6 +273,10 @@ function append_(name, record) {
     var v = record[String(h).trim()];
     return v === undefined ? '' : cell_(v);
   }));
+  // appendRow applies Google's default date style, so set ours again.
+  heads.forEach(function (h, i) {
+    if (record[String(h).trim()] instanceof Date) sh.getRange(sh.getLastRow(), i + 1).setNumberFormat('d mmmm yyyy, h:mm am/pm');
+  });
 }
 
 /** The leading apostrophe makes Sheets keep text as text, so typed input can never run as a formula. */

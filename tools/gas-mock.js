@@ -7,6 +7,7 @@ function mockSheet(name) {
     data: data,
     getDataRange: function () { return { getValues: function () { return data.map(function (r) { return r.slice(); }); } }; },
     getLastColumn: function () { return data[0].length; },
+    getLastRow: function () { return data.length; },
     getMaxRows: function () { return 1000; },
     setFrozenRows: function () {},
     appendRow: function (r) { data.push(r.map(function (v) { return typeof v === 'string' && v[0] === "'" ? v.slice(1) : v; })); s.raw = r; },
