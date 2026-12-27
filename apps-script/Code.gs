@@ -17,22 +17,29 @@ var HEADERS = {
   Leads: ['Lead ID', 'Registered On', 'Status', 'Firm Name', 'Partner Contact', 'Partner Mobile',
     'Client Name', 'Client Mobile', 'Client Email', 'Requirement', 'Project', 'Configuration', 'Budget',
     'Timeline', 'Partner Notes', 'Client Consent', 'Earlier Lead ID', 'Assigned To', 'Next Follow-up', 'Team Notes'],
-  Projects: ['Project'],
+  Projects: ['Project', 'Type'],
   Settings: ['Setting', 'Value', 'What it does'],
   'Email Log': ['Time', 'Result', 'To', 'CC', 'Subject', 'Message']
 };
 
-var PROJECTS = ['Century Horizon', 'Century Novus', 'Century Ethos', 'Century Breeze', 'Century Wintersun',
-  'Century Greens', 'Century Trails', 'Century Seasons', 'Century Eden', 'Century Sports Village', 'Open to suggestions'];
+/** Project and type. The type decides which configurations the page offers. */
+var PROJECTS = [
+  ['Century Horizon', 'Apartment'], ['Century Novus', 'Apartment'], ['Century Ethos', 'Apartment'], ['Century Breeze', 'Apartment'],
+  ['Century Wintersun', 'Villa'],
+  ['Century Greens', 'Plot'], ['Century Trails', 'Plot'], ['Century Seasons', 'Plot'], ['Century Eden', 'Plot'], ['Century Sports Village', 'Plot'],
+  ['Open to suggestions', 'Any']
+];
 
 var CHOICES = {
-  Rent: {
-    configurations: ['2 BHK', '3 BHK', '4 BHK or larger'],
-    budgets: ['Up to ₹30,000 a month', '₹30,000 to ₹50,000 a month', '₹50,000 to ₹1,00,000 a month', 'Above ₹1,00,000 a month']
+  configurations: {
+    Apartment: ['2 BHK', '3 BHK', '4 BHK or larger'],
+    Villa: ['4 BHK Villa'],
+    Plot: ['Plot'],
+    Any: ['2 BHK', '3 BHK', '4 BHK or larger', '4 BHK Villa', 'Plot']
   },
-  Buy: {
-    configurations: ['2 BHK', '3 BHK', '4 BHK or larger', 'Plot'],
-    budgets: ['Up to ₹1 Cr', '₹1 Cr to ₹2 Cr', '₹2 Cr to ₹4 Cr', 'Above ₹4 Cr']
+  budgets: {
+    Rent: ['Up to ₹30,000 a month', '₹30,000 to ₹50,000 a month', '₹50,000 to ₹1,00,000 a month', 'Above ₹1,00,000 a month'],
+    Buy: ['Up to ₹1 Cr', '₹1 Cr to ₹2 Cr', '₹2 Cr to ₹4 Cr', 'Above ₹4 Cr']
   },
   timelines: ['Immediately', 'Within 1 month', '1 to 3 months', 'After 3 months']
 };
@@ -124,7 +131,6 @@ function findPartner_(firm, mobile) {
 }
 
 function checkLead_(d) {
-  var set = CHOICES[d.requirement === 'Rent' || d.requirement === 'Buy' ? d.requirement : ''];
   var lead = {
     clientName: text_(d.clientName, 80), clientMobile: mobile_(d.clientMobile), clientEmail: text_(d.clientEmail, 120),
     requirement: d.requirement, project: d.project, configuration: d.configuration, budget: d.budget,
@@ -133,10 +139,11 @@ function checkLead_(d) {
   if (lead.clientName.length < 2) throw new Error("Please enter the client's full name.");
   if (!lead.clientMobile) throw new Error("Please enter a valid client mobile number. For numbers outside India, start with + and the country code.");
   if (lead.clientEmail && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(lead.clientEmail)) throw new Error("Please check the client's email address.");
-  if (!set) throw new Error('Please choose whether the client wants to rent or buy.');
-  if (projects_().indexOf(lead.project) === -1) throw new Error('Please choose a project.');
-  if (set.configurations.indexOf(lead.configuration) === -1) throw new Error('Please choose a configuration.');
-  if (set.budgets.indexOf(lead.budget) === -1) throw new Error('Please choose a budget.');
+  if (lead.requirement !== 'Rent' && lead.requirement !== 'Buy') throw new Error('Please choose whether the client wants to rent or buy.');
+  var project = projects_().filter(function (p) { return p.name === lead.project; })[0];
+  if (!project) throw new Error('Please choose a project.');
+  if (configurations_(project.type, lead.requirement).indexOf(lead.configuration) === -1) throw new Error('Please choose a configuration that matches the project.');
+  if (CHOICES.budgets[lead.requirement].indexOf(lead.budget) === -1) throw new Error('Please choose a budget.');
   if (CHOICES.timelines.indexOf(lead.timeline) === -1) throw new Error('Please choose a timeline.');
   if (d.consent !== true) throw new Error('Please confirm that the client has agreed to share their details.');
   return lead;
@@ -198,7 +205,10 @@ function setUpSheet() {
     sh.getRange(1, 1, 1, heads.length).setValues([heads])
       .setFontWeight('bold').setFontColor('#FFFFFF').setBackground('#6440A2');
     sh.setFrozenRows(1);
-    if (name === 'Projects') PROJECTS.forEach(function (p) { sh.appendRow([p]); });
+    if (name === 'Projects') {
+      PROJECTS.forEach(function (p) { sh.appendRow(p); });
+      list_(sh, name, 'Type', Object.keys(CHOICES.configurations));
+    }
     if (name === 'Settings') {
       sh.appendRow(['Email Mode', 'PREVIEW', 'PREVIEW writes emails to the Email Log tab only. LIVE sends them.']);
       sh.appendRow(['CC Email', '', 'Optional. Copied on every confirmation email.']);
@@ -276,7 +286,16 @@ function settings_() {
   return o;
 }
 
-function projects_() { return rows_('Projects').map(function (r) { return String(r.Project).trim(); }); }
+function projects_() {
+  return rows_('Projects').map(function (r) {
+    var type = String(r.Type).trim();
+    return { name: String(r.Project).trim(), type: Object.keys(CHOICES.configurations).indexOf(type) === -1 ? 'Any' : type };
+  });
+}
+/** Plots are for sale only, so they are not offered for rent. */
+function configurations_(type, requirement) {
+  return CHOICES.configurations[type].filter(function (c) { return requirement === 'Buy' || c !== 'Plot'; });
+}
 function isActive_(f) { return key_(f.Status) === 'active'; }
 function key_(v) { return String(v == null ? '' : v).trim().replace(/\s+/g, ' ').toLowerCase(); }
 function text_(v, max) { return String(v == null ? '' : v).trim().slice(0, max); }

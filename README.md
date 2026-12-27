@@ -22,7 +22,7 @@ Never put client or partner details in this repository. They belong only in the 
 
 1. Delete the dummy rows from Firms, Contacts, Leads and Email Log.
 2. Add your firms (Status `Active`) and one row per person in Contacts.
-3. Check the Projects tab. Fill in the Settings tab.
+3. Check the Projects tab: the Type (Apartment, Villa, Plot or Any) decides which configurations partners see. Fill in the Settings tab.
 4. When you are happy with the emails in Email Log, change **Email Mode** from `PREVIEW` to `LIVE`.
 
 Keep the sheet shared only with your team.
