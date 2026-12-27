@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register a Client | Century Advantage</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--legacy:#6440A2;--legacy-deep:#4A2D7B;--ink:#2A1A4D;--ember:#F9685B;--heritage:#FCFFC8;--mist:#A1D2F2;
+--line:#CFC8DD;--quiet:#5F5674;--error:#B3261E;
+--display:Stolzl,Lexend,sans-serif;--body:Avenir,"Nunito Sans",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:400 16px/1.55 var(--body);color:var(--ink);background:#fff}
+.page{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;min-height:100vh}
+.brand{background:var(--legacy);color:#fff;padding:48px;position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.brand .logo{width:230px;height:auto;position:relative}
+.brand .bigA{position:absolute;right:-70px;bottom:-60px;height:74%;width:auto;fill:#7350B6}
+.brand h1{font:300 clamp(30px,3.1vw,46px)/1.15 var(--display);margin:auto 0 16px;position:relative;max-width:11em;text-wrap:balance}
+.brand ul{list-style:none;padding:0;margin:0 0 auto;position:relative;color:var(--heritage)}
+.brand li{padding:5px 0 5px 24px;position:relative}
+.brand li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:10px;background:var(--ember);transform:skewX(-20deg)}
+main{padding:56px clamp(20px,6vw,96px) 72px}
+.inner{max-width:620px}
+h2{font:500 22px/1.3 var(--display);margin:0 0 4px}
+.sub{margin:0 0 24px;color:var(--quiet)}
+section+section{margin-top:44px;padding-top:40px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.wide{grid-column:1/-1}
+label,legend{display:block;font:400 14px/1.4 var(--display);margin:0 0 6px;padding:0}
+.opt{color:var(--quiet);font-weight:300}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:48px;padding:11px 14px;font:400 16px/1.5 var(--body);color:var(--ink);background:#fff;border:1px solid #8F84A8;border-radius:4px}
+textarea{min-height:92px;resize:vertical}
+:is(input,select,textarea,button):focus-visible{outline:3px solid var(--mist);outline-offset:1px;border-color:var(--legacy)}
+[aria-invalid=true]{border-color:var(--error)!important}
+fieldset{border:0;margin:0;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg label{position:relative;margin:0;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;text-align:center;padding:12px;border:1px solid #8F84A8;border-radius:4px;font:400 16px/1.5 var(--display)}
+.seg input:checked+span{background:var(--legacy);border-color:var(--legacy);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--mist);outline-offset:1px}
+.firm{position:relative}
+.list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(42,26,77,.14)}
+.list button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 10px;font:400 16px/1.4 var(--body);color:var(--ink);border-radius:3px;cursor:pointer}
+.list button:hover,.list button:focus{background:#EDE7F7}
+.list p{margin:0;padding:10px;color:var(--quiet)}
+.btn{min-height:50px;padding:12px 28px;border:1px solid var(--legacy);border-radius:4px;background:var(--legacy);color:#fff;font:500 16px/1.4 var(--display);cursor:pointer}
+.btn:hover{background:var(--legacy-deep)}
+.btn:disabled{opacity:.6;cursor:progress}
+.link{border:0;background:none;padding:8px 0;color:var(--legacy);font:400 15px/1.4 var(--display);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.actions{margin-top:24px}
+.err{margin:16px 0 0;color:var(--error)}
+.who{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#E5F2FB;border-radius:4px;padding:14px 18px}
+.who b{font:500 17px/1.35 var(--display);display:block}
+.check{display:flex;gap:12px;align-items:flex-start;font:400 15px/1.5 var(--body);margin:0;cursor:pointer}
+.check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--legacy)}
+.done{background:var(--heritage);border-radius:6px;padding:36px}
+.done h2{font-size:26px;outline:0}
+.ref{font:300 clamp(32px,6vw,46px)/1.2 var(--display);color:var(--legacy);margin:20px 0 4px;font-variant-numeric:tabular-nums}
+.done p{margin:0 0 12px;max-width:34em}
+.done .btn{margin-top:14px}
+@media(max-width:860px){
+.page{display:block}
+.brand{position:relative;height:auto;padding:28px 20px 32px}
+.brand .logo{width:170px}
+.brand h1{margin:32px 0 10px;font-size:29px}
+.brand ul{margin:0}
+.brand .bigA{height:105%;right:-60px;bottom:-40px}
+main{padding:32px 20px 56px}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.actions .btn{width:100%}.done{padding:26px 20px}}
+</style>
+</head>
+<body>
+<div style="background:#A1D2F2;color:#2A1A4D;padding:10px 20px;font:400 14px/1.5 sans-serif">Preview with dummy data. Nothing is saved or sent. Try firm <b>Dummy Realty Partners</b> with mobile <b>9000000001</b>.</div>
+<script>
+/* Stand-in for Google's services, so Code.gs can run in the preview and in tests. Dummy data only. */
+var mailsSent = [], alerts = [];
+var book = {};
+function mockSheet(name) {
+  var data = [];
+  var s = {
+    data: data,
+    getDataRange: function () { return { getValues: function () { return data.map(function (r) { return r.slice(); }); } }; },
+    getLastColumn: function () { return data[0].length; },
+    getMaxRows: function () { return 1000; },
+    setFrozenRows: function () {},
+    appendRow: function (r) { data.push(r.map(function (v) { return typeof v === 'string' && v[0] === "'" ? v.slice(1) : v; })); s.raw = r; },
+    getRange: function (row, col, n, w) {
+      var range = { getValues: function () { return [data[row - 1].slice(col - 1, col - 1 + w)]; },
+        setValues: function (v) { data[row - 1] = v[0].slice(); return range; } };
+      ['setFontWeight', 'setFontColor', 'setBackground', 'setDataValidation', 'setNumberFormat'].forEach(function (f) { range[f] = function () { return range; }; });
+      return range;
+    }
+  };
+  return s;
+}
+var SpreadsheetApp = {
+  flush: function () {},
+  getUi: function () { return { alert: function (m) { alerts.push(m); } }; },
+  getActiveSpreadsheet: function () {
+    return { setSpreadsheetTimeZone: function () {}, getSheetByName: function (n) { return book[n] || null; },
+      insertSheet: function (n) { return (book[n] = mockSheet(n)); } };
+  },
+  newDataValidation: function () { return { requireValueInList: function () { return { build: function () {} }; } }; }
+};
+var cacheStore = {};
+var CacheService = { getScriptCache: function () { return { get: function (k) { return cacheStore[k] || null; }, put: function (k, v) { cacheStore[k] = v; } }; } };
+var LockService = { getScriptLock: function () { return { waitLock: function () {}, releaseLock: function () {} }; } };
+var MailApp = { sendEmail: function (m) { mailsSent.push(m); } };
+var Utilities = {
+  base64EncodeWebSafe: function (s) { return encodeURIComponent(s); },
+  formatDate: function (d, tz, f) {
+    if (f === 'yyyy') return new Intl.DateTimeFormat('en-IN', { timeZone: tz, year: 'numeric' }).format(d);
+    return new Intl.DateTimeFormat('en-IN', { timeZone: tz, day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
+  }
+};
+/**
+ * Century Advantage: channel partner lead registration.
+ * Lives inside a Google Sheet (Extensions > Apps Script). See README.md.
+ *
+ * Any function whose name does not end in "_" can be called from the public
+ * page. Admin functions therefore call SpreadsheetApp.getUi() first, which
+ * fails when the caller is the page and not someone with the sheet open.
+ */
+
+var TZ = 'Asia/Kolkata';
+
+var HEADERS = {
+  Firms: ['Firm Name', 'Channel Partner ID', 'Status', 'Main Contact', 'Firm Email', 'RERA Reg. No.', 'RERA Valid Till',
+    'RERA Certificate', 'GST Certificate', 'PAN Card', 'Cancelled Cheque', 'Verified By', 'Verified On',
+    'Documents Folder Link', 'Notes'],
+  Contacts: ['Firm Name', 'Contact Name', 'Role', 'Mobile', 'Email', 'Active'],
+  Leads: ['Lead ID', 'Registered On', 'Status', 'Firm Name', 'Partner Contact', 'Partner Mobile',
+    'Client Name', 'Client Mobile', 'Client Email', 'Requirement', 'Project', 'Configuration', 'Budget',
+    'Timeline', 'Partner Notes', 'Client Consent', 'Earlier Lead ID', 'Assigned To', 'Next Follow-up', 'Team Notes'],
+  Projects: ['Project'],
+  Settings: ['Setting', 'Value', 'What it does'],
+  'Email Log': ['Time', 'Result', 'To', 'CC', 'Subject', 'Message']
+};
+
+var PROJECTS = ['Century Horizon', 'Century Novus', 'Century Ethos', 'Century Breeze', 'Century Wintersun',
+  'Century Greens', 'Century Trails', 'Century Seasons', 'Century Eden', 'Century Sports Village', 'Open to suggestions'];
+
+var CHOICES = {
+  Rent: {
+    configurations: ['1 BHK', '2 BHK', '3 BHK', '4 BHK or larger'],
+    budgets: ['Up to ₹30,000 a month', '₹30,000 to ₹50,000 a month', '₹50,000 to ₹1,00,000 a month', 'Above ₹1,00,000 a month']
+  },
+  Buy: {
+    configurations: ['1 BHK', '2 BHK', '3 BHK', '4 BHK or larger', 'Plot'],
+    budgets: ['Up to ₹1 Cr', '₹1 Cr to ₹2 Cr', '₹2 Cr to ₹4 Cr', 'Above ₹4 Cr']
+  },
+  timelines: ['Immediately', 'Within 1 month', '1 to 3 months', 'After 3 months']
+};
+
+var LEAD_STATUSES = ['New', 'Duplicate - Review', 'Contacted', 'Site Visit', 'Negotiation', 'Closed', 'Lost'];
+
+/* ---------- Page ---------- */
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Register a Client | Century Advantage')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function getOptions() {
+  return { choices: CHOICES, projects: projects_(), contact: String(settings_()['Empanelment Contact'] || '').trim() };
+}
+
+/** Matches part of the firm name or the full Channel Partner ID. Returns firm names only. */
+function searchFirms(query) {
+  var q = key_(query);
+  if (q.length < 3) return [];
+  return rows_('Firms').filter(function (f) {
+    return isActive_(f) && (key_(f['Firm Name']).indexOf(q) !== -1 || key_(f['Channel Partner ID']) === q);
+  }).slice(0, 6).map(function (f) { return String(f['Firm Name']).trim(); });
+}
+
+function verifyPartner(input) {
+  var p = findPartner_(input && input.firm, input && input.mobile);
+  return { firm: p.firm, name: p.name };
+}
+
+function submitLead(input) {
+  input = input || {};
+  var partner = findPartner_(input.firm, input.partnerMobile);
+  var lead = checkLead_(input);
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  var id, earlier;
+  try {
+    var leads = rows_('Leads');
+    earlier = leads.filter(function (l) { return mobile_(l['Client Mobile']) === lead.clientMobile; })[0];
+    id = nextId_(leads);
+    var record = {
+      'Lead ID': id, 'Registered On': new Date(), 'Status': earlier ? 'Duplicate - Review' : 'New',
+      'Firm Name': partner.firm, 'Partner Contact': partner.name, 'Partner Mobile': partner.mobile,
+      'Client Name': lead.clientName, 'Client Mobile': lead.clientMobile, 'Client Email': lead.clientEmail,
+      'Requirement': lead.requirement, 'Project': lead.project, 'Configuration': lead.configuration,
+      'Budget': lead.budget, 'Timeline': lead.timeline, 'Partner Notes': lead.notes, 'Client Consent': 'Yes',
+      'Earlier Lead ID': earlier ? earlier['Lead ID'] : ''
+    };
+    append_('Leads', record);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+
+  // The lead is already saved: an email problem is logged, never shown as a failed registration.
+  try { confirm_(partner, lead, id, !!earlier); }
+  catch (e) { logEmail_('FAILED: ' + e.message, partner.email, '', 'Lead ' + id, ''); }
+
+  return { id: id, review: !!earlier, clientName: lead.clientName, firm: partner.firm };
+}
+
+/* ---------- Checks ---------- */
+
+function findPartner_(firm, mobile) {
+  var f = key_(firm), m = mobile_(mobile);
+  if (!f || !m) throw new Error('Please choose your firm and enter your 10-digit registered mobile number.');
+
+  var cache = CacheService.getScriptCache();
+  var cacheKey = 'fail_' + Utilities.base64EncodeWebSafe(f).slice(0, 200);
+  var fails = Number(cache.get(cacheKey) || 0);
+  if (fails >= 8) throw new Error('Too many attempts for this firm. Please try again in 10 minutes.');
+
+  var firmRow = rows_('Firms').filter(function (r) { return isActive_(r) && (key_(r['Firm Name']) === f || key_(r['Channel Partner ID']) === f); })[0];
+  var contact = firmRow && rows_('Contacts').filter(function (r) {
+    return key_(r['Firm Name']) === key_(firmRow['Firm Name']) && mobile_(r['Mobile']) === m && key_(r['Active']) !== 'no';
+  })[0];
+  if (!contact) {
+    cache.put(cacheKey, String(fails + 1), 600);
+    throw new Error('We could not match this mobile number to the firm. Please check both, or contact the Century Advantage team.');
+  }
+  return {
+    firm: String(firmRow['Firm Name']).trim(), name: String(contact['Contact Name']).trim(), mobile: m,
+    email: String(contact['Email'] || firmRow['Firm Email'] || '').trim()
+  };
+}
+
+function checkLead_(d) {
+  var set = CHOICES[d.requirement === 'Rent' || d.requirement === 'Buy' ? d.requirement : ''];
+  var lead = {
+    clientName: text_(d.clientName, 80), clientMobile: mobile_(d.clientMobile), clientEmail: text_(d.clientEmail, 120),
+    requirement: d.requirement, project: d.project, configuration: d.configuration, budget: d.budget,
+    timeline: d.timeline, notes: text_(d.notes, 500)
+  };
+  if (lead.clientName.length < 2) throw new Error("Please enter the client's full name.");
+  if (!lead.clientMobile) throw new Error("Please enter a valid client mobile number. For numbers outside India, start with + and the country code.");
+  if (lead.clientEmail && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(lead.clientEmail)) throw new Error("Please check the client's email address.");
+  if (!set) throw new Error('Please choose whether the client wants to rent or buy.');
+  if (projects_().indexOf(lead.project) === -1) throw new Error('Please choose a project.');
+  if (set.configurations.indexOf(lead.configuration) === -1) throw new Error('Please choose a configuration.');
+  if (set.budgets.indexOf(lead.budget) === -1) throw new Error('Please choose a budget.');
+  if (CHOICES.timelines.indexOf(lead.timeline) === -1) throw new Error('Please choose a timeline.');
+  if (d.consent !== true) throw new Error('Please confirm that the client has agreed to share their details.');
+  return lead;
+}
+
+/* ---------- Confirmation email ---------- */
+
+function confirm_(partner, lead, id, review) {
+  var s = settings_();
+  var subject = review
+    ? 'Client registration received for review: ' + id
+    : 'Client registration confirmed: ' + id;
+  var body = [
+    'Dear ' + partner.name + ',', '',
+    review
+      ? 'Thank you for submitting a client to Century Advantage. The registration is under review, and our team will write to you with the outcome.'
+      : 'Thank you for registering a client with Century Advantage. The registration has been recorded under ' + partner.firm + '.',
+    '',
+    'Reference: ' + id,
+    'Registered on: ' + Utilities.formatDate(new Date(), TZ, 'd MMMM yyyy, h:mm a'),
+    'Client: ' + lead.clientName + ' (mobile ending ' + lead.clientMobile.slice(-4) + ')',
+    'Requirement: ' + lead.requirement + ', ' + lead.configuration + ', ' + lead.project,
+    '',
+    'If you did not submit this registration, please reply to this email.', '',
+    'Regards,', String(s['Sign-off Name'] || 'Century Advantage'), 'Century Advantage'
+  ].filter(function (line, i, all) { return !(i === all.length - 1 && all[i - 1] === line); }).join('\n');
+
+  var cc = String(s['CC Email'] || '').trim();
+  if (!partner.email) return logEmail_('NOT SENT: no email on file', '', cc, subject, body);
+  if (String(s['Email Mode']).trim().toUpperCase() !== 'LIVE') return logEmail_('PREVIEW: not sent', partner.email, cc, subject, body);
+
+  var mail = { to: partner.email, subject: subject, body: body, name: 'Century Advantage' };
+  if (cc) mail.cc = cc;
+  MailApp.sendEmail(mail);
+  logEmail_('SENT', partner.email, cc, subject, body);
+}
+
+function logEmail_(result, to, cc, subject, message) {
+  append_('Email Log', { Time: new Date(), Result: result, To: to, CC: cc, Subject: subject, Message: message });
+}
+
+/* ---------- Sheet menu ---------- */
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Century Advantage')
+    .addItem('1. Set up this sheet', 'setUpSheet')
+    .addItem('2. Add dummy data for testing', 'addDummyData')
+    .addToUi();
+}
+
+/** Safe to run again: it only creates what is missing. */
+function setUpSheet() {
+  var ui = SpreadsheetApp.getUi();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  ss.setSpreadsheetTimeZone(TZ);
+  Object.keys(HEADERS).forEach(function (name) {
+    if (ss.getSheetByName(name)) return;
+    var sh = ss.insertSheet(name), heads = HEADERS[name];
+    sh.getRange(1, 1, 1, heads.length).setValues([heads])
+      .setFontWeight('bold').setFontColor('#FFFFFF').setBackground('#6440A2');
+    sh.setFrozenRows(1);
+    if (name === 'Projects') PROJECTS.forEach(function (p) { sh.appendRow([p]); });
+    if (name === 'Settings') {
+      sh.appendRow(['Email Mode', 'PREVIEW', 'PREVIEW writes emails to the Email Log tab only. LIVE sends them.']);
+      sh.appendRow(['CC Email', '', 'Optional. Copied on every confirmation email.']);
+      sh.appendRow(['Empanelment Contact', '', 'Email or phone shown to firms that are not empanelled yet. Blank hides the line.']);
+      sh.appendRow(['Sign-off Name', '', 'Name shown at the end of the email.']);
+    }
+    if (name === 'Firms') {
+      list_(sh, name, 'Status', ['Active', 'Pending', 'Inactive']);
+      ['RERA Certificate', 'GST Certificate', 'PAN Card', 'Cancelled Cheque'].forEach(function (c) {
+        list_(sh, name, c, ['Pending', 'Received', 'Verified', 'Not Applicable']);
+      });
+      ['RERA Valid Till', 'Verified On'].forEach(function (c) { date_(sh, name, c, 'd mmmm yyyy'); });
+    }
+    if (name === 'Contacts') {
+      list_(sh, name, 'Role', ['Principal', 'Partner', 'Manager', 'Executive']);
+      list_(sh, name, 'Active', ['Yes', 'No']);
+    }
+    if (name === 'Leads') {
+      list_(sh, name, 'Status', LEAD_STATUSES);
+      date_(sh, name, 'Registered On', 'd mmmm yyyy, h:mm am/pm');
+      date_(sh, name, 'Next Follow-up', 'd mmmm yyyy');
+    }
+    if (name === 'Email Log') date_(sh, name, 'Time', 'd mmmm yyyy, h:mm am/pm');
+  });
+  ui.alert('Setup complete. Emails are in PREVIEW mode, so nothing will be sent.');
+}
+
+function addDummyData() {
+  var ui = SpreadsheetApp.getUi();
+  if (rows_('Firms').some(function (f) { return key_(f['Firm Name']) === 'dummy realty partners'; })) {
+    ui.alert('The dummy data is already there.');
+    return;
+  }
+  append_('Firms', { 'Firm Name': 'Dummy Realty Partners', 'Channel Partner ID': 'DUMMY-001', Status: 'Active', 'Main Contact': 'Test Manager', Notes: 'Dummy: delete before going live' });
+  append_('Contacts', { 'Firm Name': 'Dummy Realty Partners', 'Contact Name': 'Test Manager', Role: 'Manager', Mobile: '9000000001', Email: 'manager@example.com', Active: 'Yes' });
+  append_('Contacts', { 'Firm Name': 'Dummy Realty Partners', 'Contact Name': 'Test Partner', Role: 'Partner', Mobile: '9000000002', Email: '', Active: 'Yes' });
+  ui.alert('Added "Dummy Realty Partners". Test with mobile 9000000001.');
+}
+
+/* ---------- Helpers ---------- */
+
+function sheet_(name) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  if (!sh) throw new Error('The registration sheet is not set up yet. Please contact the Century Advantage team.');
+  return sh;
+}
+
+/** Rows as objects keyed by heading, so columns can be reordered or added. */
+function rows_(name) {
+  var values = sheet_(name).getDataRange().getValues(), heads = values.shift();
+  return values.filter(function (r) { return String(r[0]).trim() !== ''; }).map(function (r) {
+    var o = {};
+    heads.forEach(function (h, i) { o[String(h).trim()] = r[i]; });
+    return o;
+  });
+}
+
+function append_(name, record) {
+  var sh = sheet_(name);
+  var heads = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  sh.appendRow(heads.map(function (h) {
+    var v = record[String(h).trim()];
+    return v === undefined ? '' : cell_(v);
+  }));
+}
+
+/** The leading apostrophe makes Sheets keep text as text, so typed input can never run as a formula. */
+function cell_(v) {
+  return typeof v === 'string' && /^[=+\-@\d]/.test(v) ? "'" + v : v;
+}
+
+function settings_() {
+  var o = {};
+  rows_('Settings').forEach(function (r) { o[r.Setting] = r.Value; });
+  return o;
+}
+
+function projects_() { return rows_('Projects').map(function (r) { return String(r.Project).trim(); }); }
+function isActive_(f) { return key_(f.Status) === 'active'; }
+function key_(v) { return String(v == null ? '' : v).trim().replace(/\s+/g, ' ').toLowerCase(); }
+function text_(v, max) { return String(v == null ? '' : v).trim().slice(0, max); }
+
+/** Indian numbers become 10 digits, others stay as +<country code><number>. Invalid returns ''. */
+function mobile_(v) {
+  var s = String(v == null ? '' : v).trim(), d = s.replace(/\D/g, '');
+  if (s.charAt(0) === '+' && d.slice(0, 2) !== '91') return /^[1-9]\d{7,14}$/.test(d) ? '+' + d : '';
+  d = d.replace(/^(?:91(?=\d{10}$)|0(?=\d{10}$))/, '');
+  return /^[6-9]\d{9}$/.test(d) ? d : '';
+}
+
+function nextId_(leads) {
+  var prefix = 'CA-' + Utilities.formatDate(new Date(), TZ, 'yyyy') + '-';
+  var max = leads.reduce(function (m, l) {
+    var id = String(l['Lead ID']);
+    return id.indexOf(prefix) === 0 ? Math.max(m, Number(id.slice(prefix.length)) || 0) : m;
+  }, 0);
+  return prefix + ('000' + (max + 1)).slice(-Math.max(4, String(max + 1).length));
+}
+
+function column_(sh, name, heading) {
+  return sh.getRange(2, HEADERS[name].indexOf(heading) + 1, sh.getMaxRows() - 1, 1);
+}
+function list_(sh, name, heading, items) {
+  column_(sh, name, heading).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(items, true).build());
+}
+function date_(sh, name, heading, format) { column_(sh, name, heading).setNumberFormat(format); }
+
+setUpSheet(); addDummyData();
+book.Settings.data[3][1] = 'partners@example.com';
+window.google = { script: { get run() {
+  var ok, bad, api = { withSuccessHandler: function (f) { ok = f; return api; }, withFailureHandler: function (f) { bad = f; return api; } };
+  [getOptions, searchFirms, verifyPartner, submitLead].forEach(function (fn) {
+    api[fn.name] = function (a) { setTimeout(function () { var r; try { r = fn(a); } catch (e) { return bad(e); } ok(r); }, 200); };
+  });
+  return api;
+} } };
+</script>
+<div class="page">
+  <header class="brand">
+    <svg class="bigA" viewBox="201 510 112 112" aria-hidden="true"><path d="M 245.8 510.8 L 283.0 510.8 L 277.7 512.9 C 272.5 515.0 268.5 519.1 266.5 524.4 L 228.0 621.7 L 213.7 621.7 C 213.6 621.7 213.6 621.7 213.5 621.7 C 213.4 621.7 213.4 621.7 213.3 621.7 L 202.0 621.7 Z M 245.8 510.8 "/><path d="M 293.7 575.0 L 312.2 621.7 L 286.2 621.7 L 275.0 593.5 C 271.7 585.0 265.0 578.3 256.5 575.0 Z M 293.7 575.0 "/></svg>
+    <svg class="logo" viewBox="201 450 654 204" role="img" aria-label="Century Advantage"><path fill="#F9685B" fill-rule="evenodd" d="M 377.9 589.0 C 377.9 572.8 366.3 561.0 351.1 561.0 C 336.0 561.0 325.5 572.8 325.5 589.0 C 325.5 605.3 336.0 617.1 351.1 617.1 C 366.3 617.1 377.9 605.4 377.9 589.0 M 319.1 589.0 C 319.1 569.3 332.0 554.9 350.2 554.9 C 362.7 554.9 372.7 561.8 377.9 572.2 L 377.9 529.9 L 384.2 529.9 L 384.2 621.9 L 377.9 621.9 L 377.9 605.9 C 372.7 616.4 362.7 623.2 350.3 623.2 C 331.9 623.2 319.1 608.7 319.1 589.0 "/><path fill="#F9685B" fill-rule="evenodd" d="M 424.1 621.9 L 415.8 621.9 L 390.1 556.2 L 396.9 556.2 L 420.0 615.8 L 443.1 556.2 L 449.9 556.2 Z M 424.1 621.9 "/><path fill="#F9685B" fill-rule="evenodd" d="M 507.8 589.0 C 507.8 572.8 496.2 561.0 481.0 561.0 C 465.9 561.0 455.4 572.8 455.4 589.0 C 455.4 605.3 465.9 617.1 481.0 617.1 C 496.2 617.1 507.8 605.4 507.8 589.0 M 449.0 589.0 C 449.0 569.3 461.9 554.9 480.1 554.9 C 492.5 554.9 502.5 561.7 507.6 571.9 L 507.6 556.2 L 514.0 556.2 L 514.0 621.9 L 507.6 621.9 L 507.6 606.2 C 502.5 616.5 492.5 623.2 480.2 623.2 C 461.8 623.2 449.0 608.7 449.0 589.0 "/><path fill="#F9685B" fill-rule="evenodd" d="M 526.4 556.2 L 532.7 556.2 L 532.7 571.6 C 536.9 561.6 545.0 554.9 557.9 554.9 C 572.7 554.9 581.5 564.0 581.5 580.1 L 581.5 621.9 L 575.2 621.9 L 575.2 580.9 C 575.2 567.7 568.2 561.0 556.6 561.0 C 541.3 561.0 532.7 572.3 532.7 588.7 L 532.7 621.9 L 526.4 621.9 Z M 526.4 556.2 "/><path fill="#F9685B" fill-rule="evenodd" d="M 598.1 596.9 L 598.1 562.2 L 585 562.2 L 585 556.2 L 598.1 556.2 L 598.1 539.7 L 604.5 538.3 L 604.5 556.2 L 636.6 556.2 L 636.6 562.2 L 604.5 562.2 L 604.5 596.7 C 604.5 609.6 610.2 617.2 622.1 617.2 C 627.1 617.2 632.0 615.9 636.7 614.0 L 637.9 619.3 C 634.5 621.0 627.9 623.2 621.2 623.2 C 606.6 623.2 598.1 613.5 598.1 596.9 "/><path fill="#F9685B" fill-rule="evenodd" d="M 698.2 589.0 C 698.2 572.8 686.6 561.0 671.4 561.0 C 656.3 561.0 645.8 572.8 645.8 589.0 C 645.8 605.3 656.3 617.1 671.4 617.1 C 686.6 617.1 698.2 605.4 698.2 589.0 M 639.4 589.0 C 639.4 569.3 652.3 554.9 670.5 554.9 C 682.9 554.9 692.9 561.7 698.1 571.9 L 698.1 556.2 L 704.4 556.2 L 704.4 621.9 L 698.1 621.9 L 698.1 606.2 C 692.9 616.5 682.9 623.2 670.6 623.2 C 652.2 623.2 639.4 608.7 639.4 589.0 "/><path fill="#F9685B" fill-rule="evenodd" d="M 772.4 588.9 C 772.4 572.8 760.9 561.0 745.7 561.0 C 730.5 561.0 720.0 572.8 720.0 588.9 C 720.0 605.0 730.5 616.8 745.7 616.8 C 760.9 616.8 772.4 605.1 772.4 588.9 M 716.6 630.2 L 723.2 630.2 C 726.3 640.6 735.8 647.2 748.1 647.2 C 763.6 647.2 772.3 637.6 772.3 621.4 L 772.3 606.2 C 767.1 616.2 756.9 622.9 744.9 622.9 C 726.5 622.9 713.7 608.5 713.7 588.9 C 713.7 569.3 726.6 554.9 744.9 554.9 C 756.9 554.9 767.2 561.7 772.3 571.9 L 772.3 556.2 L 778.6 556.2 L 778.6 621.1 C 778.6 640.8 767.1 653.0 748.2 653.0 C 732.9 653.0 720.3 644.5 716.6 630.2 "/><path fill="#F9685B" fill-rule="evenodd" d="M 846.9 585.1 C 845.4 570.9 835.6 560.8 821.1 560.8 C 806.7 560.8 796.2 570.9 794.6 585.1 Z M 787.9 589.3 C 787.9 569.2 801.9 554.9 821.1 554.9 C 841.3 554.9 854.0 569.8 853.6 591.1 L 794.4 591.1 C 795.1 607.2 806.2 617.1 821.6 617.1 C 832 617.1 840.8 612.7 845.3 604.1 L 851.8 604.1 C 846.4 616.8 834.6 623.0 821.5 623.0 C 802.2 623.0 787.9 609.6 787.9 589.3 "/><path fill="#F9685B" fill-rule="evenodd" d="M 245.8 510.8 L 283.0 510.8 L 277.7 512.9 C 272.5 515.0 268.5 519.1 266.5 524.4 L 228.0 621.7 L 213.7 621.7 C 213.6 621.7 213.6 621.7 213.5 621.7 C 213.4 621.7 213.4 621.7 213.3 621.7 L 202.0 621.7 Z M 245.8 510.8 "/><path fill="#F9685B" fill-rule="evenodd" d="M 293.7 575.0 L 312.2 621.7 L 286.2 621.7 L 275.0 593.5 C 271.7 585.0 265.0 578.3 256.5 575.0 Z M 293.7 575.0 "/><path fill="#fff" fill-rule="evenodd" d="M 819.5 469.9 L 829.8 469.9 L 837.0 498.1 L 843.9 469.9 L 853.8 469.9 L 837.6 523.0 L 828.7 523.0 L 832.3 509.5 Z M 819.5 469.9 "/><path fill="#fff" fill-rule="evenodd" d="M 660.1 464.5 C 659.1 464.0 658.0 463.7 656.7 463.5 C 655.5 463.2 654.2 463.1 653.0 463.1 C 650.1 463.1 647.6 463.6 645.6 464.5 C 643.6 465.4 641.9 466.7 640.6 468.3 C 639.3 470.0 638.4 472.0 637.8 474.3 C 637.2 476.6 636.9 479.1 636.9 481.9 C 636.9 484.9 637.1 487.7 637.6 490.2 C 638.0 492.7 638.8 494.9 639.9 496.7 C 641.1 498.5 642.7 499.9 644.8 500.8 C 646.8 501.9 649.5 502.3 652.8 502.3 C 655.5 502.3 658.1 501.8 660.7 500.8 L 660.8 509.3 C 659.3 509.7 657.6 510.1 656.0 510.2 C 654.3 510.4 652.7 510.5 651.1 510.5 C 646.4 510.5 642.5 509.8 639.3 508.5 C 636.1 507.1 633.6 505.2 631.7 502.7 C 629.7 500.3 628.4 497.3 627.5 493.8 C 626.7 490.2 626.3 486.3 626.3 481.9 C 626.3 478.2 626.9 474.7 627.9 471.4 C 629.0 468.1 630.5 465.3 632.7 462.8 C 634.8 460.4 637.4 458.5 640.6 457.1 C 643.8 455.7 647.5 455.0 651.8 455.0 C 654.5 455.0 656.7 455.1 658.2 455.4 C 659.8 455.7 661.1 456.0 662.2 456.3 Z M 660.1 464.5 "/><path fill="#fff" fill-rule="evenodd" d="M 671.6 492.1 C 671.6 495.5 672.4 498.2 674.0 500.3 C 675.6 502.3 678.2 503.4 681.8 503.4 C 683.2 503.4 684.7 503.2 686.3 502.8 C 687.9 502.5 689.3 502.0 690.6 501.4 L 692.2 508.3 C 690.4 509.0 688.3 509.6 685.9 509.9 C 683.6 510.1 681.5 510.3 679.5 510.3 C 676.4 510.3 673.7 509.7 671.4 508.6 C 669.2 507.5 667.4 505.9 666.0 504.0 C 664.6 502.1 663.6 499.8 662.9 497.3 C 662.2 494.7 661.9 492.0 661.9 489.2 C 661.9 486.8 662.2 484.4 662.8 482 C 663.4 479.6 664.4 477.5 665.7 475.6 C 667.0 473.7 668.6 472.2 670.7 471.0 C 672.7 469.9 675.1 469.3 678.0 469.3 C 681.0 469.3 683.5 469.8 685.5 470.9 C 687.5 471.9 689.2 473.3 690.4 475.1 C 691.6 476.8 692.4 478.8 692.9 481.1 C 693.5 483.4 693.7 485.9 693.7 488.6 L 693.7 492.1 Z M 684.1 482.4 C 684.0 481.2 683.7 480.2 683.2 479.1 C 682.7 478.1 682.1 477.3 681.3 476.7 C 680.4 476.0 679.3 475.7 678.0 475.7 C 676.7 475.7 675.7 476.0 674.9 476.7 C 674.1 477.4 673.4 478.2 672.9 479.2 C 672.4 480.2 672.1 481.3 671.9 482.5 C 671.7 483.7 671.6 484.8 671.6 485.7 L 684.4 485.7 C 684.4 484.7 684.3 483.6 684.1 482.4 "/><path fill="#fff" fill-rule="evenodd" d="M 719.8 509.6 L 719.8 482.6 C 719.8 480.8 719.3 479.3 718.4 478.0 C 717.6 476.7 716.1 476.0 714.1 476.0 C 712.9 476.0 711.9 476.3 711.1 476.9 C 710.2 477.4 709.6 478.1 709.1 478.9 C 708.5 479.8 708.2 480.7 707.9 481.7 C 707.7 482.8 707.6 483.8 707.6 484.8 L 707.6 509.6 L 698.0 509.6 L 698.0 469.9 L 706.4 469.9 L 707.2 475.2 C 708.0 473.4 709.4 472.0 711.2 470.9 C 713.1 469.8 715.3 469.2 717.9 469.2 C 719.9 469.2 721.6 469.5 723.0 470.2 C 724.4 470.9 725.6 471.8 726.5 472.9 C 727.5 474.1 728.2 475.4 728.6 476.9 C 729.1 478.4 729.3 480.1 729.3 481.8 L 729.3 509.6 Z M 719.8 509.6 "/><path fill="#fff" fill-rule="evenodd" d="M 752.3 510.1 C 751.0 510.2 749.5 510.3 747.8 510.3 C 741.3 510.3 738.0 506.7 738.0 499.4 L 738.0 477.0 L 732.4 477.0 L 732.4 470.0 L 738.0 470.0 L 738.0 461.0 L 747.6 458.2 L 747.6 469.9 L 755.2 469.9 L 755.2 477.0 L 747.6 477.0 L 747.6 497.2 C 747.6 499.4 747.9 501.0 748.5 501.9 C 749.1 502.8 750.1 503.3 751.5 503.3 C 752.3 503.3 752.9 503.3 753.4 503.2 C 753.9 503.2 754.4 503.1 755.1 502.8 L 755.8 509.3 C 754.7 509.8 753.5 510.0 752.3 510.1 "/><path fill="#fff" fill-rule="evenodd" d="M 781.8 509.6 L 781.1 504.3 C 780.2 506.2 778.9 507.6 777.1 508.7 C 775.3 509.8 773.1 510.3 770.6 510.3 C 768.6 510.3 766.9 510.0 765.5 509.3 C 764.1 508.7 763.0 507.8 762.1 506.7 C 761.1 505.5 760.5 504.2 760.0 502.7 C 759.6 501.1 759.4 499.5 759.4 497.8 L 759.4 469.9 L 769.0 469.9 L 769.0 496.8 C 769.0 498.6 769.4 500.1 770.2 501.3 C 771.0 502.6 772.4 503.2 774.4 503.2 C 775.6 503.2 776.5 502.9 777.3 502.4 C 778.1 501.9 778.7 501.3 779.2 500.5 C 779.7 499.6 780.1 498.7 780.3 497.8 C 780.5 496.8 780.7 495.8 780.7 494.7 L 780.6 469.9 L 790.2 469.9 L 790.2 509.6 Z M 781.8 509.6 "/><path fill="#fff" fill-rule="evenodd" d="M 815.8 477.9 C 815.0 477.7 814.2 477.6 813.7 477.6 C 812.2 477.6 811.1 478.1 810.2 478.6 C 809.3 479.2 808.6 480.0 808.1 481.0 C 807.5 481.9 807.2 483.0 807.0 484.2 C 806.8 485.4 806.7 486.7 806.7 487.9 L 806.7 509.6 L 797.1 509.6 L 797.1 469.9 L 805.8 469.9 L 806.5 475.2 C 807.8 473.1 809.2 471.6 810.7 470.6 C 812.2 469.7 813.8 469.4 816.0 469.4 C 816.9 469.4 817.8 469.7 818.3 469.8 Z M 815.8 477.9 "/></svg>
+    <h1>Register your client with us</h1>
+    <ul>
+      <li>Recorded under your firm's name</li>
+      <li>A reference number as soon as you submit</li>
+      <li>Rental and resale, across Century projects</li>
+    </ul>
+  </header>
+  <main><div class="inner">
+    <form id="form" novalidate>
+      <section aria-labelledby="h-firm">
+        <h2 id="h-firm">Your firm</h2>
+        <div id="ask">
+          <p class="sub">Use the mobile number you gave us at empanelment.</p>
+          <div class="grid">
+            <div class="wide firm">
+              <label for="firm">Firm name or Channel Partner ID</label>
+              <input type="text" id="firm" autocomplete="off" placeholder="Type at least three letters">
+              <div class="list" id="firms" hidden></div>
+            </div>
+            <div class="wide">
+              <label for="pm">Your registered mobile number</label>
+              <input type="tel" id="pm" autocomplete="tel" inputmode="tel">
+            </div>
+          </div>
+          <p class="err" id="e1" role="alert" hidden></p>
+          <div class="actions"><button type="button" class="btn" id="verify">Continue</button></div>
+          <p class="sub" id="contact" style="margin:20px 0 0" hidden></p>
+        </div>
+        <div class="who" id="who" hidden>
+          <div><b id="who-firm"></b><span id="who-name"></span></div>
+          <button type="button" class="link" id="change">Change</button>
+        </div>
+      </section>
+
+      <section id="client" aria-labelledby="h-client" hidden>
+        <h2 id="h-client" tabindex="-1" style="outline:0">Client details</h2>
+        <p class="sub">All fields are needed unless marked optional.</p>
+        <div class="grid">
+          <div class="wide"><label for="clientName">Client's full name</label><input type="text" id="clientName" maxlength="80" autocomplete="off"></div>
+          <div><label for="clientMobile">Client's mobile number</label><input type="tel" id="clientMobile" inputmode="tel" autocomplete="off"></div>
+          <div><label for="clientEmail">Client's email <span class="opt">(optional)</span></label><input type="email" id="clientEmail" maxlength="120" autocomplete="off"></div>
+          <fieldset class="wide"><legend>The client wants to</legend>
+            <div class="seg">
+              <label><input type="radio" name="requirement" value="Rent"><span>Rent</span></label>
+              <label><input type="radio" name="requirement" value="Buy"><span>Buy (resale)</span></label>
+            </div>
+          </fieldset>
+          <div><label for="project">Preferred project</label><select id="project"></select></div>
+          <div><label for="configuration">Configuration</label><select id="configuration"></select></div>
+          <div><label for="budget">Budget</label><select id="budget"></select></div>
+          <div><label for="timeline">Timeline</label><select id="timeline"></select></div>
+          <div class="wide"><label for="notes">Anything else we should know <span class="opt">(optional)</span></label><textarea id="notes" maxlength="500"></textarea></div>
+          <label class="check wide"><input type="checkbox" id="consent"><span>My client has agreed to share these details with Century Advantage and to be contacted by call, WhatsApp or email.</span></label>
+        </div>
+        <p class="err" id="e2" role="alert" hidden></p>
+        <div class="actions"><button type="submit" class="btn" id="submit">Register client</button></div>
+      </section>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <h2 id="d-title" tabindex="-1"></h2>
+      <p class="ref" id="d-ref"></p>
+      <p id="d-text"></p>
+      <button type="button" class="btn" id="again">Register another client</button>
+    </div>
+  </div></main>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var options, partner = null, timer, searchNo = 0;
+
+  function server(fn, arg) {
+    return new Promise(function (ok, fail) {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](arg);
+    });
+  }
+  function message(e) {
+    var m = String(e && e.message || '').replace(/^(Uncaught )?(Error|Exception): /, '');
+    return m || 'Something went wrong. Please check your connection and try again.';
+  }
+  function show(id, text) { $(id).textContent = text || ''; $(id).hidden = !text; }
+  function busy(btn, on, label) { btn.disabled = on; btn.textContent = label; }
+  function fill(id, items) {
+    var s = $(id), old = s.value;
+    s.textContent = '';
+    s.add(new Option('Select', ''));
+    items.forEach(function (i) { s.add(new Option(i, i)); });
+    if (items.indexOf(old) !== -1) s.value = old;
+  }
+  function requirement() { var r = document.querySelector('[name=requirement]:checked'); return r ? r.value : ''; }
+  function refresh() {
+    var set = options.choices[requirement()];
+    ['configuration', 'budget'].forEach(function (id) {
+      if (set) { fill(id, set[id + 's']); $(id).disabled = false; }
+      else { $(id).textContent = ''; $(id).add(new Option('Choose rent or buy first', '')); $(id).disabled = true; }
+    });
+  }
+
+  /* Firm search */
+  $('firm').addEventListener('input', function () {
+    clearTimeout(timer);
+    var q = this.value.trim(), n = ++searchNo;
+    if (q.length < 3) { $('firms').hidden = true; return; }
+    timer = setTimeout(function () {
+      server('searchFirms', q).then(function (names) {
+        if (n !== searchNo) return;
+        var box = $('firms');
+        box.textContent = '';
+        names.forEach(function (name) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = name;
+          b.onclick = function () { searchNo++; $('firm').value = name; box.hidden = true; $('pm').focus(); };
+          box.appendChild(b);
+        });
+        if (!names.length) {
+          var p = document.createElement('p');
+          p.textContent = 'No empanelled firm found.';
+          box.appendChild(p);
+        }
+        box.hidden = false;
+      }).catch(function (e) { show('e1', message(e)); });
+    }, 250);
+  });
+  $('firm').addEventListener('keydown', function (e) {
+    var first = $('firms').querySelector('button');
+    if (e.key === 'ArrowDown' && first && !$('firms').hidden) { e.preventDefault(); first.focus(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('firms').hidden = true; });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.firm')) $('firms').hidden = true; });
+
+  function verify() {
+    show('e1'); $('firms').hidden = true; searchNo++; clearTimeout(timer);
+    busy($('verify'), true, 'Checking');
+    var mobile = $('pm').value;
+    server('verifyPartner', { firm: $('firm').value, mobile: mobile }).then(function (p) {
+      partner = { firm: p.firm, mobile: mobile };
+      $('who-firm').textContent = p.firm; $('who-name').textContent = p.name;
+      $('ask').hidden = true; $('who').hidden = false; $('client').hidden = false;
+      $('h-client').focus();
+    }).catch(function (e) { show('e1', message(e)); })
+      .then(function () { busy($('verify'), false, 'Continue'); });
+  }
+  $('verify').onclick = verify;
+  $('change').onclick = function () {
+    partner = null; $('ask').hidden = false; $('who').hidden = true; $('client').hidden = true; $('firm').focus();
+  };
+
+  /* Client form */
+  document.querySelectorAll('[name=requirement]').forEach(function (r) { r.onchange = refresh; });
+  var needed = ['clientName', 'clientMobile', 'project', 'configuration', 'budget', 'timeline'];
+  $('form').addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); });
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!partner) return verify();
+    if ($('submit').disabled) return;
+    show('e2');
+    var missing = needed.filter(function (id) {
+      var bad = !$(id).value.trim();
+      $(id).toggleAttribute('aria-invalid', false);
+      if (bad) $(id).setAttribute('aria-invalid', 'true');
+      return bad;
+    });
+    if (missing.length || !requirement()) {
+      show('e2', !requirement() ? 'Please choose rent or buy, and fill in the highlighted fields.' : 'Please fill in the highlighted fields.');
+      (missing.length ? $(missing[0]) : document.querySelector('[name=requirement]')).focus();
+      return;
+    }
+    if (!$('consent').checked) { show('e2', 'Please confirm that the client has agreed to share their details.'); $('consent').focus(); return; }
+
+    var data = { firm: partner.firm, partnerMobile: partner.mobile, requirement: requirement(), consent: true };
+    needed.concat('clientEmail', 'notes').forEach(function (id) { data[id] = $(id).value; });
+    busy($('submit'), true, 'Registering');
+    server('submitLead', data).then(function (r) {
+      $('d-title').textContent = r.review ? 'Received for review' : 'Client registered';
+      $('d-ref').textContent = r.id;
+      $('d-text').textContent = r.review
+        ? 'Our team will check the registration for ' + r.clientName + ' and write to you with the outcome. Please keep this reference number.'
+        : r.clientName + ' is registered under ' + r.firm + '. Please keep this reference number.';
+      $('form').hidden = true; $('done').hidden = false;
+      $('d-title').focus(); window.scrollTo(0, 0);
+    }).catch(function (err) { show('e2', message(err)); })
+      .then(function () { busy($('submit'), false, 'Register client'); });
+  });
+  $('again').onclick = function () {
+    needed.concat('clientEmail', 'notes').forEach(function (id) { $(id).value = ''; });
+    document.querySelectorAll('[name=requirement]').forEach(function (r) { r.checked = false; });
+    $('consent').checked = false; refresh();
+    $('done').hidden = true; $('form').hidden = false; $('h-client').focus();
+  };
+
+  $('verify').disabled = true;
+  server('getOptions').then(function (o) {
+    options = o; fill('project', o.projects); fill('timeline', o.choices.timelines); refresh();
+    show('contact', o.contact && 'Not empanelled with us yet? Contact ' + o.contact + '.');
+    $('verify').disabled = false;
+  }).catch(function (e) { show('e1', message(e)); });
+})();
+</script>
+</body>
+</html>
